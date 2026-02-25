@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board | Task Manager</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar p-3">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-table-columns me-2"></i>
+                Kanban
+            </a>
+
+            <!-- Button trigger modal -->
+            <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#taskModal">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="m-4">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-12 col-md-4">
+                    <div class="card todo-card">
+                        <div class="d-flex align-items-center ms-4 card-head py-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center justify-content-center todo-card-icon">
+                                    <i class="fa-solid fa-clipboard-list"></i>
+                                </div>
+                                <div class="d-flex flex-column align-items-center justify-content-center">
+                                    <h2 class="todo-card-title mb-0">To Do</h2>
+                                    <p class="todo-card-tasks">0 tasks</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card task-card">
+
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="dot dot-gray"></span>
+                                        <span class="task-id">#001</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <button class="btn task-action-btn edit-btn"
+                                            data-task-id="task-1769007174830-taru4fh" title="Edit task">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+                                        <button class="btn task-action-btn delete-btn"
+                                            data-task-id="task-1769007174830-taru4fh" title="Delete task">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <h3 class="task-card-title">Task Title</h3>
+                                <p class="task-card-description">Task Description</p>
+
+                                <div class="badges mb-2">
+                                    <span class="badge text-bg-danger">Task Priority</span>
+                                    <span class="badge text-bg-danger">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        Overdue
+                                    </span>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="dates">
+                                        <i class="fa-regular fa-calendar me-1"></i>
+                                        <span>Jan 21</span>
+                                    </div>
+
+                                    <div class="dates" title="Created 1/21/2026, 4:52:54 PM">
+                                        <i class="fa-regular fa-clock me-1"></i>
+                                        <span>Jan 21</span>
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <button class="btn start-btn" data-task-id="task-1769007174830-taru4fh"
+                                        data-status="in-progress">
+                                        <i class="fa-solid fa-play"></i>
+                                        <span>Start</span>
+                                    </button>
+
+                                    <button class="btn complete-btn" data-task-id="task-1769007174830-taru4fh"
+                                        data-status="completed">
+                                        <i class="fa-solid fa-check"></i>
+                                        <span>Complete</span>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="card inprogress-card">
+                        <div class="d-flex align-items-center ms-4 card-head py-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center justify-content-center inprogress-card-icon">
+                                    <i class="fa-solid fa-spinner"></i>
+                                </div>
+                                <div class="d-flex flex-column align-items-center justify-content-center">
+                                    <h2 class="todo-card-title mb-0">In Progress</h2>
+                                    <p class="todo-card-tasks">0 tasks</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card task-card">
+
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="dot dot-warning"></span>
+                                        <span class="task-id">#001</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <button class="btn task-action-btn edit-btn"
+                                            data-task-id="task-1769007174830-taru4fh" title="Edit task">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+                                        <button class="btn task-action-btn delete-btn"
+                                            data-task-id="task-1769007174830-taru4fh" title="Delete task">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <h3 class="task-card-title">Task Title</h3>
+                                <p class="task-card-description">Task Description</p>
+
+                                <div class="badges mb-2">
+                                    <span class="badge text-bg-danger">Task Priority</span>
+                                    <span class="badge text-bg-danger">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        Overdue
+                                    </span>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="dates">
+                                        <i class="fa-regular fa-calendar me-1"></i>
+                                        <span>Jan 21</span>
+                                    </div>
+
+                                    <div class="dates" title="Created 1/21/2026, 4:52:54 PM">
+                                        <i class="fa-regular fa-clock me-1"></i>
+                                        <span>Jan 21</span>
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <button class="btn todo-btn" data-task-id="task-1769007174830-taru4fh"
+                                        data-status="in-progress">
+                                        <i class="fa-solid fa-arrow-rotate-left"></i>
+                                        <span>Todo</span>
+                                    </button>
+
+                                    <button class="btn complete-btn" data-task-id="task-1769007174830-taru4fh"
+                                        data-status="completed">
+                                        <i class="fa-solid fa-check"></i>
+                                        <span>Complete</span>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="card completed-card">
+                        <div class="d-flex align-items-center ms-4 card-head py-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center justify-content-center completed-card-icon">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <div class="d-flex flex-column align-items-center justify-content-center">
+                                    <h2 class="todo-card-title mb-0">Completed</h2>
+                                    <p class="todo-card-tasks">0 tasks</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card task-card">
+
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="dot dot-success"></span>
+                                        <span class="task-id">#001</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <button class="btn task-action-btn edit-btn"
+                                            data-task-id="task-1769007174830-taru4fh" title="Edit task">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+                                        <button class="btn task-action-btn delete-btn"
+                                            data-task-id="task-1769007174830-taru4fh" title="Delete task">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <h3 class="task-card-title task-done">Task Title</h3>
+                                <p class="task-card-description">Task Description</p>
+
+                                <div class="badges mb-2">
+                                    <span class="badge text-bg-danger">Task Priority</span>
+                                    <span class="badge text-bg-success">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Done
+                                    </span>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="dates">
+                                        <i class="fa-regular fa-calendar me-1"></i>
+                                        <span>Jan 21</span>
+                                    </div>
+
+                                    <div class="dates" title="Created 1/21/2026, 4:52:54 PM">
+                                        <i class="fa-regular fa-clock me-1"></i>
+                                        <span>Jan 21</span>
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <button class="btn todo-btn" data-task-id="task-1769007174830-taru4fh"
+                                        data-status="in-progress">
+                                        <i class="fa-solid fa-arrow-rotate-left"></i>
+                                        <span>Todo</span>
+                                    </button>
+
+                                    <button class="btn start-btn" data-task-id="task-1769007174830-taru4fh"
+                                        data-status="in-progress">
+                                        <i class="fa-solid fa-play"></i>
+                                        <span>Start</span>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container p-3">
+            <p class="d-flex align-items-center justify-content-center mb-0">
+                Made with
+                <i class="fa-solid fa-heart text-danger mx-1"></i>
+                by Route Academy
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal fade custom-modal" id="taskModal" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+
+                <!-- Header -->
+                <div class="modal-header">
+                    <h5 class="modal-title d-flex align-items-center">
+                        Create / Edit Task
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body">
+                    <form id="task-form">
+
+                        <!-- Title -->
+                        <div class="mb-4">
+                            <label for="task-title" class="form-label d-flex align-items-center">
+                                <i class="fa-solid fa-heading text-secondary me-2"></i>
+                                Task Title
+                                <span class="text-danger ms-1">*</span>
+                            </label>
+
+                            <input type="text" id="task-title" class="form-control" placeholder="What needs to be done?"
+                                required>
+
+                            <div class="invalid-feedback">
+                                Task title is required.
+                            </div>
+                        </div>
+
+                        <!-- Priority & Date -->
+                        <div class="row mb-4">
+
+                            <div class="col-md-6">
+                                <label class="form-label d-flex align-items-center">
+                                    <i class="fa-solid fa-flag text-secondary me-2"></i>
+                                    Priority
+                                </label>
+
+                                <select class="form-select">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label d-flex align-items-center">
+                                    <i class="fa-regular fa-calendar text-secondary me-2"></i>
+                                    Due Date
+                                </label>
+
+                                <input type="date" class="form-control">
+                            </div>
+
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label d-flex align-items-center">
+                                <i class="fa-solid fa-align-left text-secondary me-2"></i>
+                                Description
+                            </label>
+
+                            <textarea id="task-description" class="form-control" rows="3" maxlength="500"
+                                placeholder="Add more details about this task..."></textarea>
+
+                            <div class="d-flex justify-content-between mt-1">
+                                <div class="invalid-feedback">
+                                    Description must be under 500 characters.
+                                </div>
+
+                                <small id="char-count" class="text-muted ms-auto">
+                                    0 / 500
+                                </small>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Footer -->
+                <div class="modal-footer justify-content-center">
+                    <button class="btn btn-outline-secondary me-4" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <!-- IMPORTANT: form attribute -->
+                    <button type="submit" form="task-form" class="btn btn-primary">
+                        <i class="fa-solid fa-save me-1"></i>
+                        Save Changes
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Card Template -->
+    <template id="task-template">
+        <div class="card task-card">
+
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="dot dot-success"></span>
+                    <span class="task-id">#001</span>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <button class="btn task-action-btn edit-btn" data-task-id="task-1769007174830-taru4fh"
+                        title="Edit task">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button class="btn task-action-btn delete-btn" data-task-id="task-1769007174830-taru4fh"
+                        title="Delete task">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+
+            <h3 class="task-card-title task-done">Task Title</h3>
+            <p class="task-card-description">Task Description</p>
+
+            <div class="badges mb-2">
+                <span class="badge text-bg-danger">Task Priority</span>
+                <span class="badge text-bg-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Done
+                </span>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="dates">
+                    <i class="fa-regular fa-calendar me-1"></i>
+                    <span>Jan 21</span>
+                </div>
+
+                <div class="dates" title="Created 1/21/2026, 4:52:54 PM">
+                    <i class="fa-regular fa-clock me-1"></i>
+                    <span>Jan 21</span>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button class="btn todo-btn" data-task-id="task-1769007174830-taru4fh" data-status="in-progress">
+                    <i class="fa-solid fa-arrow-rotate-left"></i>
+                    <span>Todo</span>
+                </button>
+
+                <button class="btn start-btn" data-task-id="task-1769007174830-taru4fh" data-status="in-progress">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Start</span>
+                </button>
+
+            </div>
+        </div>
+    </template>
+
+    <!-- No Tasks Template -->
+    <template id="empty-template">
+        <!--if there is no task-->
+        <div class="d-flex flex-column align-items-center justify-content-center py-12 no-tasks">
+            <i class="fa-regular fa-folder-open mb-3 fs-1"></i>
+            <p class="mb-1">No tasks yet</p>
+            <p class="">Click + to add one</p>
+        </div>
+    </template>
+
+    <script src="bootstrap.bundle.min.js"></script>
+    <script src="./dist/index.js"></script>
+</body>
+
+</html>
